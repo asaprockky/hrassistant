@@ -8,6 +8,12 @@ from jose import JWTError, jwt
 # committed key has been rotated out and must be considered compromised.
 SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-only-insecure-secret-change-me")
 ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+APP_ENV = os.getenv("APP_ENV", "development")
+
+if APP_ENV == "production" and (
+    not SECRET_KEY or SECRET_KEY == "dev-only-insecure-secret-change-me"
+):
+    raise RuntimeError("JWT_SECRET_KEY must be set to a strong value in production")
 
 # Access tokens are short-lived; refresh tokens let the client transparently
 # obtain a new access token without forcing a re-login (see U1).
